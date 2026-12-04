@@ -22,7 +22,7 @@ janela.title("Menu do Sistema")
 #Aqui fica os elementos da janela
 
 #Inserindo meu primeiro titulo
-titulo = ctk.CTkLabel(janela,text="Cota Frete",font=("Roboto", 60, "bold"), text_color="#912191")
+titulo = ctk.CTkLabel(janela,text="Cota Frete",font=("Roboto", 60, "bold"), text_color="#4752EB")
 titulo.pack(pady=15)
 
 #inserindo o subtitulo
