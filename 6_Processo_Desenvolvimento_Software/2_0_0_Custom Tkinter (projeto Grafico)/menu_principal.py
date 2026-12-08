@@ -38,7 +38,7 @@ botao= ctk.CTkButton(janela, text="CALCULADORA", font=("Roboto", 15,"bold"), wid
 botao.pack(pady=20)
 
 #Criando o botao de sair
-botao= ctk.CTkButton(janela, text="SAIR", font=("Roboto",15,"bold"), fg_color="#EC3608", width=300, height=40)
+botao= ctk.CTkButton(janela, text="SAIR", font=("Roboto",15,"bold"), fg_color="#FF8C00", width=300, height=40)
 botao.pack(pady=20)
 
 #Aqui acaba os elementos da janela

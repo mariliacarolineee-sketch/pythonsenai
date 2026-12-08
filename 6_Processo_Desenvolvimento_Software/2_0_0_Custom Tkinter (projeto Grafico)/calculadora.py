@@ -1,5 +1,7 @@
 import customtkinter as ctk
+from PIL import Image, ImageTk
 import re
+import os
 
 # Definir tema da aparência da janela (light, dark ou system)
 ctk.set_appearance_mode("dark")
@@ -10,14 +12,27 @@ ctk.set_default_color_theme("blue")
 # Criando a janela (interface gráfica principal)
 janela = ctk.CTk()
 
-# Aumentamos um pouco a altura (de 460 para 520) para caber a 5ª linha de botões
-janela.geometry("320x520")
+# Aumentamos um pouco a altura para caber o cabeçalho com logo + 5ª linha de botões
+janela.geometry("320x535")
 
 # Bloqueia o maximizar da janela
 janela.resizable(False, False)
 
 # Definindo o título da janela
 janela.title("Calculadora")
+
+# --- CONFIGURAÇÃO DO LOGO ---
+diretorio_atual = os.path.dirname(os.path.abspath(__file__))
+caminho_logo = os.path.join(diretorio_atual, "calculadora_logo.png")
+
+try:
+    if caminho_logo.endswith(".ico"):
+        janela.iconbitmap(caminho_logo)
+    else:
+        icone_janela = ImageTk.PhotoImage(Image.open(caminho_logo))
+        janela.wm_iconphoto(False, icone_janela)
+except Exception as e:
+    print(f"Aviso: Não foi possível carregar o ícone da janela: {e}")
 
 # --- FUNÇÕES DA CALCULADORA ---
 
@@ -40,22 +55,18 @@ def calcular_porcentagem():
     if not expressao:
         return
     try:
-        # Procura o último número digitado na expressão (ex: em "200+10", pega o "10")
         match = re.search(r'(\d+\.?\d*)$', expressao)
         if match:
             numero_atual = float(match.group(1))
             inicio_numero = match.start(1)
             prefixo = expressao[:inicio_numero]
 
-            # Se houver um número e um operador antes (ex: 200 + 10%), calcula 10% de 200
             if prefixo and prefixo[-1] in "+-":
                 base = float(eval(prefixo[:-1]))
                 valor_percentual = base * (numero_atual / 100)
             else:
-                # Caso contrário (ex: 50% ou 200 * 10%), apenas divide por 100
                 valor_percentual = numero_atual / 100
 
-            # Formata para evitar ".0" desnecessário em números inteiros
             valor_str = f"{valor_percentual:g}"
             expressao = prefixo + valor_str
             visor.delete(0, "end")
@@ -78,7 +89,22 @@ def calcular():
 
 # --- ELEMENTOS DA JANELA ---
 
-titulo = ctk.CTkLabel(janela, text="Calculadora", font=("Roboto", 20, "bold"))
+try:
+    imagem_logo = ctk.CTkImage(
+        light_image=Image.open(caminho_logo),
+        dark_image=Image.open(caminho_logo),
+        size=(28, 28)
+    )
+except Exception:
+    imagem_logo = None
+
+titulo = ctk.CTkLabel(
+    janela,
+    text=" Calculadora",
+    image=imagem_logo,
+    compound="left",
+    font=("Roboto", 20, "bold")
+)
 titulo.pack(pady=(15, 5))
 
 visor = ctk.CTkEntry(
@@ -97,7 +123,6 @@ status_erro.pack(pady=(0, 5))
 frame_botoes = ctk.CTkFrame(janela, fg_color="transparent")
 frame_botoes.pack(pady=5)
 
-# Teclado reorganizado em 5 linhas com "%" e "."
 botoes = [
     ("C", 0, 0), ("%", 0, 1), ("/", 0, 2), ("*", 0, 3),
     ("7", 1, 0), ("8", 1, 1), ("9", 1, 2), ("-", 1, 3),
@@ -107,14 +132,17 @@ botoes = [
 ]
 
 for texto, linha, coluna in botoes:
+    cor_texto = "#FFFFFF"  # Cor padrão do texto dos botões
+
     if texto == "=":
         acao = calcular
-        cor = "#2E7D32"
-        hover = "#1B5E20"
+        cor = "#FF8C00"
+        hover = "#FF8C00"
+        cor_texto = "#000000"  # Texto preto para dar contraste no fundo amarelo
     elif texto == "C":
         acao = limpar_visor
-        cor = "#C62828"
-        hover = "#8E0000"
+        cor = "#BA55D3"
+        hover = "#9932CC"
     elif texto == "%":
         acao = calcular_porcentagem
         cor = "#1F6AA5"
@@ -136,10 +164,10 @@ for texto, linha, coluna in botoes:
         font=("Roboto", 18, "bold"),
         fg_color=cor,
         hover_color=hover,
+        text_color=cor_texto,
         command=acao
     )
     
-    # Faz o botão "=" ocupar 2 linhas de altura e o "0" ocupar 2 colunas de largura
     if texto == "=":
         botao.configure(height=118)
         botao.grid(row=linha, column=coluna, rowspan=2, padx=4, pady=4)

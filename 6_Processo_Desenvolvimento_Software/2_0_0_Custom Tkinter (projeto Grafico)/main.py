@@ -31,7 +31,7 @@ ctk.set_default_color_theme("blue")
 janela = ctk.CTk()
 
 #definindo as dimensoes da janela em pixels
-janela.geometry("400x500") #400=L 300=A
+janela.geometry("500x700") #400=L 300=A
 
 #bloqueia o maximizar da janela
 janela.resizable(False,False)
@@ -46,7 +46,7 @@ titulo = ctk.CTkLabel(janela,text="Bem Vindo ao Sistema!",font=("Roboto", 21, "b
 titulo.pack(pady=40)
 
 #Carregando a imagem
-imagem=ctk.CTkImage(dark_image=Image.open("logo.png"), size=(250,130))
+imagem=ctk.CTkImage(dark_image=Image.open("logo.png"), size=(250,250))
 
 #inserindo a imagem na Janela
 visualizar= ctk.CTkLabel(janela, image=imagem, text="")
