@@ -78,7 +78,7 @@ def limpar():
         text="Preencha os dados acima e clique em Calcular",
         text_color="#BA55D3"
     )
-    lbl_info.configure(text="Destino: ---  |  Embalagem: ---")
+    lbl_info.configure(text="")
 
     # Volta o foco do cursor para o primeiro campo
     largura.focus()
@@ -228,7 +228,7 @@ frame_info.pack(padx=5, pady=(0, 10), fill="x")
 
 lbl_info = ctk.CTkLabel(
     frame_info,
-    text="Destino: ---  |  Embalagem: ---",
+    text="",
     font=("Arial", 13, "bold"),
     text_color="#6495ED"
 )
