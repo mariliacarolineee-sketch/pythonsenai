@@ -1,6 +1,8 @@
 import os
 import customtkinter as ctk
 import calculadora
+import cota_frete
+
 
 def main():
     ctk.set_appearance_mode("dark")
@@ -19,7 +21,14 @@ def main():
     subtitulo = ctk.CTkLabel(janela, text="Menu Principal", font=("Roboto", 30, "bold"), width=300, height=40)
     subtitulo.pack(pady=15)
 
-    botao_frete = ctk.CTkButton(janela, text="COTAÇÃO DE FRETE", font=("Roboto", 15, "bold"), width=300, height=40)
+    botao_frete = ctk.CTkButton(
+        janela,
+        text="COTAÇÃO DE FRETE",
+        font=("Roboto", 15, "bold"),
+        width=300,
+        height=40,
+        command=lambda: abre_cota_frete(janela)
+    )
     botao_frete.pack(pady=20)
 
     botao_calc = ctk.CTkButton(
@@ -45,15 +54,14 @@ def main():
 
     janela.mainloop()
 
+
 def fecha_tudo(janela):
     janela.after(150, lambda: os._exit(0))
 
+
+def abre_cota_frete(janela):
+    cota_frete.main(janela)
+
+
 if __name__ == "__main__":
     main()
-
-
-    if __name__ == "__main__":
-        main()
-
-def abre_calculadora():
-    calculadora.main()
